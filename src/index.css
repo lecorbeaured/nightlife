@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 340 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 187 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 63%;
+    --accent: 51 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 340 100% 50%;
+    --radius: 0.5rem;
+    
+    /* Custom Vegas Colors */
+    --neon-pink: #FF0055;
+    --neon-cyan: #00F0FF;
+    --neon-gold: #FFD700;
+    --vegas-black: #050505;
+    --vegas-surface: #111111;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#050505] text-white antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  /* Neon Glow Effects */
+  .neon-glow-pink {
+    text-shadow: 
+      0 0 5px #FF0055,
+      0 0 10px #FF0055,
+      0 0 20px #FF0055,
+      0 0 40px #FF0055;
+  }
+  
+  .neon-glow-cyan {
+    text-shadow: 
+      0 0 5px #00F0FF,
+      0 0 10px #00F0FF,
+      0 0 20px #00F0FF,
+      0 0 40px #00F0FF;
+  }
+  
+  .neon-glow-gold {
+    text-shadow: 
+      0 0 5px #FFD700,
+      0 0 10px #FFD700,
+      0 0 20px #FFD700;
+  }
+  
+  .neon-border-pink {
+    box-shadow: 
+      0 0 5px #FF0055,
+      0 0 10px #FF0055,
+      inset 0 0 5px rgba(255, 0, 85, 0.2);
+    border-color: #FF0055;
+  }
+  
+  .neon-border-cyan {
+    box-shadow: 
+      0 0 5px #00F0FF,
+      0 0 10px #00F0FF,
+      inset 0 0 5px rgba(0, 240, 255, 0.2);
+    border-color: #00F0FF;
+  }
+  
+  /* Button Styles */
+  .btn-neon-pink {
+    @apply relative px-8 py-4 bg-transparent border-2 border-[#FF0055] text-white font-semibold uppercase tracking-wider transition-all duration-300;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+  }
+  
+  .btn-neon-pink:hover {
+    @apply bg-[#FF0055];
+    box-shadow: 
+      0 0 20px rgba(255, 0, 85, 0.6),
+      0 0 40px rgba(255, 0, 85, 0.4),
+      inset 0 0 20px rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  .btn-neon-cyan {
+    @apply relative px-8 py-4 bg-transparent border-2 border-[#00F0FF] text-white font-semibold uppercase tracking-wider transition-all duration-300;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  }
+  
+  .btn-neon-cyan:hover {
+    @apply bg-[#00F0FF] text-black;
+    box-shadow: 
+      0 0 20px rgba(0, 240, 255, 0.6),
+      0 0 40px rgba(0, 240, 255, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  /* Glass Card */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-lg;
+  }
+  
+  .glass-card-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .glass-card-hover:hover {
+    @apply bg-white/10 border-[#FF0055]/50;
+    box-shadow: 0 0 30px rgba(255, 0, 85, 0.2);
+  }
+  
+  /* Section Styles */
+  .section-padding {
+    @apply py-20 md:py-32 px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #FF0055 0%, #00F0FF 100%);
+  }
+  
+  /* Animated Background */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+    }
+    50% { 
+      box-shadow: 0 0 30px rgba(255, 0, 85, 0.8), 0 0 60px rgba(255, 0, 85, 0.4);
+    }
+  }
+  
+  @keyframes neon-flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .animate-neon-flicker {
+    animation: neon-flicker 0.1s ease-in-out infinite;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #FF0055;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff3377;
+  }
+}
+
+/* Custom Selection */
+::selection {
+  background: rgba(255, 0, 85, 0.3);
+  color: white;
+}
