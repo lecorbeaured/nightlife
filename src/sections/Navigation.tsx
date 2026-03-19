@@ -2,10 +2,11 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { name: 'Home', href: '#hero' },
-  { name: 'Attractions', href: '#attractions' },
-  { name: 'Guide', href: '#guide' },
-  { name: 'FAQ', href: '#faq' },
+  { name: 'Home', href: '#hero', type: 'anchor' },
+  { name: 'Attractions', href: '#attractions', type: 'anchor' },
+  { name: 'Guide', href: '#guide', type: 'anchor' },
+  { name: 'FAQ', href: '#faq', type: 'anchor' },
+  { name: 'Blog', href: '/blog', type: 'route' },
 ];
 
 export default function Navigation() {
@@ -81,7 +82,12 @@ export default function Navigation() {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
+                  onClick={(e) => {
+                    if (link.type === 'anchor') {
+                      e.preventDefault()
+                      scrollToSection(link.href)
+                    }
+                  }}
                   className="text-white/80 hover:text-white font-medium text-sm uppercase tracking-wider transition-colors duration-300 relative group"
                 >
                   {link.name}
@@ -121,7 +127,14 @@ export default function Navigation() {
             <a
               key={link.name}
               href={link.href}
-              onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
+              onClick={(e) => {
+                if (link.type === 'anchor') {
+                  e.preventDefault()
+                  scrollToSection(link.href)
+                } else {
+                  setIsMobileMenuOpen(false)
+                }
+              }}
               className="font-display text-3xl text-white hover:text-neon-pink transition-colors duration-300"
               style={{ 
                 animationDelay: `${index * 100}ms`,
