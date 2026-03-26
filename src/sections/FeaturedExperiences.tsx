@@ -28,7 +28,7 @@ const experiences: Experience[] = [
     rating: 4.9,
     reviews: 2847,
     icon: Plane,
-    affiliateLink: '#book-helicopter',
+    affiliateLink: 'https://www.viator.com/tours/Las-Vegas/Las-Vegas-Strip-Night-Flight-by-Helicopter-with-Transport/d684-5847NIGHT?pid=P00292126&mcid=42383&medium=link',
     features: ['Aerial views of the Strip', 'Professional pilot narration', 'Hotel pickup available', 'Complimentary champagne'],
   },
   {
@@ -42,7 +42,7 @@ const experiences: Experience[] = [
     rating: 4.8,
     reviews: 5234,
     icon: Circle,
-    affiliateLink: '#book-highroller',
+    affiliateLink: 'https://www.getyourguide.com/las-vegas-l58/las-vegas-the-sphere-experience-the-wizard-of-oz-t969545/?partner_id=PHIGTBO&utm_medium=online_publisher',
     features: ['550ft observation height', 'Climate-controlled cabins', 'Happy Hour option available', 'Stunning night views'],
   },
   {
@@ -70,7 +70,7 @@ const experiences: Experience[] = [
     rating: 4.7,
     reviews: 1234,
     icon: Users,
-    affiliateLink: '#book-tour',
+    affiliateLink: 'https://www.viator.com/tours/Las-Vegas/Fremont-Street-History-Walking-Tour/d684-6756FCCWT?pid=P00292126&mcid=42383&medium=link',
     features: ['Expert local guides', 'Small group sizes', 'Hidden gems revealed', 'Photo opportunities'],
   },
   {
@@ -200,7 +200,7 @@ function ExperienceCard({ experience, index }: { experience: Experience; index: 
               boxShadow: isHovered ? '0 0 20px rgba(255, 0, 85, 0.5)' : 'none',
             }}
           >
-            View Experience
+            {experience.affiliateLink.startsWith('http') ? 'Book Now' : 'View Experience'}
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
         </div>
