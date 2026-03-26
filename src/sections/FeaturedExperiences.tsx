@@ -13,6 +13,7 @@ interface Experience {
   reviews: number;
   icon: React.ElementType;
   affiliateLink: string;
+  cta: string;
   features: string[];
 }
 
@@ -28,6 +29,7 @@ const experiences: Experience[] = [
     rating: 4.9,
     reviews: 2847,
     icon: Plane,
+    cta: 'Book Tour',
     affiliateLink: 'https://www.viator.com/tours/Las-Vegas/Las-Vegas-Strip-Night-Flight-by-Helicopter-with-Transport/d684-5847NIGHT?pid=P00292126&mcid=42383&medium=link',
     features: ['Aerial views of the Strip', 'Professional pilot narration', 'Hotel pickup available', 'Complimentary champagne'],
   },
@@ -42,6 +44,7 @@ const experiences: Experience[] = [
     rating: 4.8,
     reviews: 5234,
     icon: Circle,
+    cta: 'Book Now',
     affiliateLink: 'https://www.getyourguide.com/las-vegas-l58/las-vegas-the-sphere-experience-the-wizard-of-oz-t969545/?partner_id=PHIGTBO&utm_medium=online_publisher',
     features: ['550ft observation height', 'Climate-controlled cabins', 'Happy Hour option available', 'Stunning night views'],
   },
@@ -56,7 +59,8 @@ const experiences: Experience[] = [
     rating: 4.9,
     reviews: 15234,
     icon: Droplets,
-    affiliateLink: '#bellagio-info',
+    cta: 'View Info',
+    affiliateLink: 'https://www.bellagio.com/en/entertainment/fountains-of-bellagio.html',
     features: ['Free attraction', 'Shows every 15 min', 'Front Strip location', 'Romantic atmosphere'],
   },
   {
@@ -70,6 +74,7 @@ const experiences: Experience[] = [
     rating: 4.7,
     reviews: 1234,
     icon: Users,
+    cta: 'Book Tour',
     affiliateLink: 'https://www.viator.com/tours/Las-Vegas/Fremont-Street-History-Walking-Tour/d684-6756FCCWT?pid=P00292126&mcid=42383&medium=link',
     features: ['Expert local guides', 'Small group sizes', 'Hidden gems revealed', 'Photo opportunities'],
   },
@@ -84,7 +89,8 @@ const experiences: Experience[] = [
     rating: 4.6,
     reviews: 3456,
     icon: Wine,
-    affiliateLink: '#rooftop-bars',
+    cta: 'Explore Bars',
+    affiliateLink: 'https://www.viator.com/Las-Vegas/d684-ttd?sortOrder=RECOMMENDED&q=rooftop+bar&pid=P00292126&mcid=42383&medium=link',
     features: ['Panoramic Strip views', 'Craft cocktails', 'VIP access options', 'Live DJ entertainment'],
   },
 ];
@@ -200,7 +206,7 @@ function ExperienceCard({ experience, index }: { experience: Experience; index: 
               boxShadow: isHovered ? '0 0 20px rgba(255, 0, 85, 0.5)' : 'none',
             }}
           >
-            {experience.affiliateLink.startsWith('http') ? 'Book Now' : 'View Experience'}
+            {experience.cta}
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
         </div>
